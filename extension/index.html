@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SimpleDial</title>
+<link rel="stylesheet" href="style.css">
+<header class="page-actions">
+<button id="settings" data-i18n-aria="settings" aria-label="Settings" data-i18n-title="settings" title="Settings">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3-.6 2.2-1.4.8-2.2-.6-2 3.4 1.6 1.6v1.2l-.1 1.3-1.5 1.5 2 3.5 2.2-.6 1.4.8.6 2.2h4l.6-2.2 1.4-.8 2.2.6 2-3.5-1.6-1.6v-2.4l1.6-1.6-2-3.4-2.2.6-1.4-.8L14 3Z"/><circle cx="12" cy="11.8" r="3"/></svg>
+</button>
+<button id="add" data-i18n-aria="addSite" aria-label="Add site" data-i18n-title="addSite" title="Add site">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+</header>
+<div id="page-menu" popover="auto" role="menu" data-i18n-aria="pageActions">
+<button type="button" role="menuitem" id="menu-add" data-i18n="addSite">Add site</button>
+<button type="button" role="menuitem" id="menu-settings" data-i18n="settings">Settings</button>
+</div>
+<main>
+<div id="pending-images" hidden>
+<span data-i18n="pendingImages">Remote images need your permission to contact their hosts.</span>
+<button type="button" id="grant-images" data-i18n="enableImages">Allow remote images</button>
+</div>
+<select hidden id="group" data-i18n-aria="siteGroups" aria-label="Site groups"></select>
+<section id="cards" data-i18n-aria="sites" aria-label="Sites"></section>
+<nav id="pages" hidden data-i18n-aria="pagination" aria-label="Pagination"><button id="prev" data-i18n="previous">Previous</button> <span id="page"></span> <button id="next" data-i18n="next">Next</button></nav>
+<p id="empty" hidden data-i18n="empty">Add your first site to see it on your new tab page.</p>
+<p id="status" role="alert"></p>
+</main>
+<dialog id="site-editor" aria-labelledby="heading">
+<form>
+<h2 id="heading" data-i18n="addSite">Add site</h2>
+<label><span data-i18n="url">URL</span><input name="url" required placeholder="example.com" autofocus></label>
+<label><span data-i18n="name">Name (optional)</span><input name="title"></label>
+<label><span data-i18n="thumbUrl">Thumbnail URL</span><input name="picture" type="url" placeholder="https://"></label>
+<div id="picture-help" hidden>
+<p id="picture-note" role="status"></p>
+<button type="button" id="enable-images" data-i18n="enableImages">Allow remote images</button>
+</div>
+<label><span data-i18n="thumbFile">Or choose a thumbnail file</span><input name="upload" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></label>
+<button type="button" id="refresh-thumbnail" data-i18n="refreshThumb">Refresh thumbnail</button>
+<label id="clear-row"><input type="checkbox" name="clearPicture"> <span data-i18n="clearThumb">Remove thumbnail</span></label>
+<label id="position-row"><span data-i18n="groupPosition">Position in group</span><input name="place" type="number" min="1" step="1"></label>
+<p id="error" role="alert"></p>
+<footer><button type="button" id="remove" data-i18n="remove">Delete</button><button type="button" id="cancel" data-i18n="cancel">Cancel</button><button type="submit" data-i18n="save">Save</button></footer>
+</form>
+</dialog>
+<dialog id="preferences" aria-labelledby="settings-title">
+<div class="settings-sidebar">
+<div class="settings-heading"><h2 id="settings-title" data-i18n="settings">Settings</h2><button id="close" type="button" data-i18n-title="closeSettings" title="Close settings" data-i18n-aria="closeSettings" aria-label="Close settings" data-i18n="close">Close</button></div>
+<div role="tablist" data-i18n-aria="categories" aria-label="Settings categories" aria-orientation="vertical">
+<button type="button" role="tab" id="tab-general" aria-controls="panel-general" aria-selected="true" tabindex="0" data-i18n="general">General</button>
+<button type="button" role="tab" id="tab-layout" aria-controls="panel-layout" aria-selected="false" tabindex="-1" data-i18n="layout">Card layout</button>
+<button type="button" role="tab" id="tab-appearance" aria-controls="panel-appearance" aria-selected="false" tabindex="-1" data-i18n="appearance">Images &amp; background</button>
+<button type="button" role="tab" id="tab-backup" aria-controls="panel-backup" aria-selected="false" tabindex="-1" data-i18n="backupSync">Backup &amp; sync</button>
+</div>
+</div>
+<div class="settings-content">
+<div role="tabpanel" id="panel-general" aria-labelledby="tab-general">
+<h3 data-i18n="general">General</h3>
+<label><span data-i18n="language">Language</span>
+<select id="language"><option value="auto" data-i18n="systemLanguage">Use browser language</option><option value="zh_CN" lang="zh-CN">简体中文</option><option value="en" lang="en">English</option></select></label>
+<label><input type="checkbox" id="openInNewTab"><span data-i18n="openNew">Open sites in a new tab</span></label>
+<label><input type="checkbox" id="hidePageActions"><span data-i18n="hidePageActions">Hide the settings and add buttons (right-click the page to access them)</span></label>
+</div>
+<div role="tabpanel" id="panel-layout" aria-labelledby="tab-layout" hidden>
+<h3 data-i18n="layout">Card layout</h3>
+<form id="layout">
+<fieldset><legend data-i18n="gridLayout">Grid</legend>
+<div class="layout-fields">
+<label><span data-i18n="columns">Columns</span><input name="columns" type="number" min="1" max="24" required></label>
+<label><span data-i18n="rows">Rows per page (0 for unlimited)</span><input name="rows" type="number" min="0" max="50" required></label>
+<label><span data-i18n="spacing">Column gap (px)</span><input name="spacing" type="number" min="0" max="100" required></label>
+<label><span data-i18n="rowSpacing">Row gap (px)</span><input name="rowSpacing" type="number" min="0" max="100" required></label>
+<label><span data-i18n="maxWidth">Maximum card grid width (px)</span><input name="maxWidth" type="number" min="200" max="6000" required></label>
+</div>
+</fieldset>
+<fieldset><legend data-i18n="cardAppearance">Card appearance</legend>
+<div class="layout-fields">
+<label><span data-i18n="ratio">Thumbnail ratio (width ÷ height)</span><input id="thumbnail-ratio" name="thumbnailRatio" type="number" step="0.1" required></label>
+<label><input name="showTitle" type="checkbox"><span data-i18n="showTitle">Show site titles</span></label>
+</div>
+</fieldset>
+<fieldset><legend data-i18n="margins">Page margins (px, blank for default)</legend>
+<div class="layout-fields">
+<div class="margin-axis">
+<label><span data-i18n="marginLeft">Left</span><input name="marginLeft" type="number" min="0" step="1"></label>
+<label><input name="centeredLayout" type="checkbox"><span data-i18n="centered">Center horizontally</span></label>
+</div>
+<div class="margin-axis">
+<label><span data-i18n="marginTop">Top</span><input name="marginTop" type="number" min="0" step="1"></label>
+<label><input name="centerVertically" type="checkbox"><span data-i18n="centerVertically">Center vertically</span></label>
+</div>
+</div>
+</fieldset>
+<button type="submit" data-i18n="saveLayout">Save layout</button>
+</form>
+</div>
+<div role="tabpanel" id="panel-appearance" aria-labelledby="tab-appearance" hidden>
+<h3 data-i18n="appearance">Images &amp; background</h3>
+<form id="appearance">
+<label><span data-i18n="bgColor">Background color</span><input id="color" type="color"></label>
+<label><span data-i18n="bgImage">Background image</span><select id="source">
+<option value="none" data-i18n="solid">Solid color</option><option value="local" data-i18n="localImage">Local image</option><option value="remote" data-i18n="remoteImage">Image from URL</option>
+</select></label>
+<label id="local-row" hidden><span data-i18n="selectImage">Choose image</span><input id="photo" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></label>
+<label id="remote-row" hidden><span data-i18n="imageUrl">Image URL</span><input id="remote" type="url" placeholder="https://"></label>
+<label><input id="external-images" type="checkbox"><span data-i18n="allowImages">Allow HTTPS image hosts to receive requests when displaying remote backgrounds and thumbnails.</span></label>
+<button type="submit" data-i18n="saveBg">Save background</button>
+</form>
+</div>
+<div role="tabpanel" id="panel-backup" aria-labelledby="tab-backup" hidden>
+<h3 data-i18n="backup">File backup</h3>
+<button id="import" data-i18n="importFile">Import configuration</button> <button id="export" data-i18n="exportFile">Export configuration</button>
+<input hidden id="backup" type="file" accept=".json,application/json">
+<h3 class="sync-heading" data-i18n="restorePoints">Local restore points</h3>
+<select id="points" data-i18n-aria="restorePoints"></select>
+<button id="restore" disabled data-i18n="restore">Restore</button>
+<button id="delete-point" disabled data-i18n="remove">Delete</button>
+<h3 class="sync-heading" data-i18n="webdav">WebDAV sync</h3>
+<form id="dav">
+<p data-i18n="davDisclosure">Sync can send saved URLs, titles, screenshots, images and settings to the server below. Credentials are sent to that server for authentication.</p>
+<label><span data-i18n="endpoint">Remote JSON file URL</span><input name="endpoint" type="url" placeholder="https://cloud.example.com/dav/SimpleDial.json" required></label>
+<label><span data-i18n="username">Username</span><input name="user" autocomplete="username"></label>
+<label><span data-i18n="appPassword">App password (for this session)</span><input name="secret" type="password" autocomplete="off"></label>
+<button value="sync" data-i18n="sync">Sync</button> <button value="pull" data-i18n="pull">Download and replace local data</button> <button value="push" data-i18n="push">Upload and replace remote data</button>
+<p role="status" id="dav-status"></p>
+</form>
+</div>
+<p id="feedback" role="status"></p>
+</div>
+</dialog>
+<script src="i18n.js"></script>
+<script src="config.js"></script>
+<script src="dial.js"></script>
+<script src="settings.js"></script>
+<script src="webdav.js"></script>
+</html>

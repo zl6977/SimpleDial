@@ -1,0 +1,428 @@
+{
+  "settings": {
+    "message": "Settings"
+  },
+  "addSite": {
+    "message": "Add site"
+  },
+  "siteGroups": {
+    "message": "Site groups"
+  },
+  "sites": {
+    "message": "Sites"
+  },
+  "pagination": {
+    "message": "Pagination"
+  },
+  "previous": {
+    "message": "Previous"
+  },
+  "next": {
+    "message": "Next"
+  },
+  "empty": {
+    "message": "Add your first site to see it on your new tab page."
+  },
+  "url": {
+    "message": "URL"
+  },
+  "name": {
+    "message": "Name (optional)"
+  },
+  "thumbUrl": {
+    "message": "Thumbnail URL"
+  },
+  "thumbFile": {
+    "message": "Or choose a thumbnail file"
+  },
+  "clearThumb": {
+    "message": "Remove thumbnail"
+  },
+  "groupPosition": {
+    "message": "Position in group"
+  },
+  "remove": {
+    "message": "Delete"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "closeSettings": {
+    "message": "Close settings"
+  },
+  "categories": {
+    "message": "Settings categories"
+  },
+  "layout": {
+    "message": "Card layout"
+  },
+  "appearance": {
+    "message": "Images & background"
+  },
+  "backupSync": {
+    "message": "Backup & sync"
+  },
+  "backup": {
+    "message": "File backup"
+  },
+  "webdav": {
+    "message": "WebDAV sync"
+  },
+  "columns": {
+    "message": "Columns"
+  },
+  "rows": {
+    "message": "Rows per page (0 for unlimited)"
+  },
+  "showTitle": {
+    "message": "Show site titles"
+  },
+  "ratio": {
+    "message": "Thumbnail ratio (width ÷ height)"
+  },
+  "spacing": {
+    "message": "Column gap (px)"
+  },
+  "maxWidth": {
+    "message": "Maximum card grid width (px)"
+  },
+  "centered": {
+    "message": "Center horizontally"
+  },
+  "saveLayout": {
+    "message": "Save layout"
+  },
+  "bgColor": {
+    "message": "Background color"
+  },
+  "bgImage": {
+    "message": "Background image"
+  },
+  "solid": {
+    "message": "Solid color"
+  },
+  "localImage": {
+    "message": "Local image"
+  },
+  "remoteImage": {
+    "message": "Image from URL"
+  },
+  "selectImage": {
+    "message": "Choose image"
+  },
+  "imageUrl": {
+    "message": "Image URL"
+  },
+  "saveBg": {
+    "message": "Save background"
+  },
+  "importFile": {
+    "message": "Import configuration"
+  },
+  "exportFile": {
+    "message": "Export configuration"
+  },
+  "endpoint": {
+    "message": "Remote JSON file URL"
+  },
+  "username": {
+    "message": "Username"
+  },
+  "appPassword": {
+    "message": "App password (for this session)"
+  },
+  "sync": {
+    "message": "Sync"
+  },
+  "pull": {
+    "message": "Download and replace local data"
+  },
+  "push": {
+    "message": "Upload and replace remote data"
+  },
+  "changedRemote": {
+    "message": "The remote file changed during sync. Try again."
+  },
+  "httpError": {
+    "message": "The server returned HTTP $value$.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "inSync": {
+    "message": "Already in sync."
+  },
+  "conflict": {
+    "message": "The copies differ. Choose upload or download to resolve the conflict."
+  },
+  "missingRemote": {
+    "message": "The remote file does not exist."
+  },
+  "changedLocal": {
+    "message": "Local data changed. Sync again."
+  },
+  "downloaded": {
+    "message": "Downloaded from WebDAV."
+  },
+  "uploaded": {
+    "message": "Uploaded to WebDAV."
+  },
+  "fileUrl": {
+    "message": "Enter a file URL. Use the separate fields for your username and password."
+  },
+  "permission": {
+    "message": "Grant site access to connect to this WebDAV server."
+  },
+  "confirmPull": {
+    "message": "Replace your local configuration with the remote file?"
+  },
+  "confirmPush": {
+    "message": "Replace the remote file with your local configuration?"
+  },
+  "syncing": {
+    "message": "Syncing…"
+  },
+  "syncFailed": {
+    "message": "Sync failed."
+  },
+  "moveFailed": {
+    "message": "Could not move the site. Try again."
+  },
+  "readFailed": {
+    "message": "Could not load sites. Reopen the new tab page."
+  },
+  "editSite": {
+    "message": "Edit site"
+  },
+  "confirmRemove": {
+    "message": "Delete this site?"
+  },
+  "deleteFailed": {
+    "message": "Could not delete the site. Try again."
+  },
+  "invalidUrl": {
+    "message": "Enter a valid HTTP or HTTPS URL."
+  },
+  "saveFailed": {
+    "message": "Could not save. Try again."
+  },
+  "captureOk": {
+    "message": "Screenshot saved to SimpleDial"
+  },
+  "captureFailed": {
+    "message": "Could not capture this page. Try again on a regular web page."
+  },
+  "webUrl": {
+    "message": "Enter an HTTP or HTTPS URL."
+  },
+  "configFields": {
+    "message": "Configuration must contain dials, groups and preferences."
+  },
+  "invalidGroup": {
+    "message": "Invalid or duplicate group ID."
+  },
+  "invalidSite": {
+    "message": "Invalid site entry. Check its ID, group, name and position."
+  },
+  "invalidBackground": {
+    "message": "Invalid background configuration."
+  },
+  "loadSettingsFailed": {
+    "message": "Could not load settings."
+  },
+  "imageType": {
+    "message": "Choose a PNG, JPEG, WebP, GIF or AVIF image."
+  },
+  "readImageFailed": {
+    "message": "Could not read the image."
+  },
+  "loadImageFailed": {
+    "message": "Could not load the image. Check the file or URL."
+  },
+  "backgroundSaved": {
+    "message": "Background saved."
+  },
+  "confirmImport": {
+    "message": "Replace your configuration with the imported sites ($value$)?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "imported": {
+    "message": "Sites imported: $value$.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "importFailed": {
+    "message": "Import failed: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportFailed": {
+    "message": "Export failed: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "layoutSaved": {
+    "message": "Layout saved."
+  },
+  "layoutFailed": {
+    "message": "Could not save the layout."
+  },
+  "description": {
+    "message": "Manage sites on your new tab page and sync through your own WebDAV server."
+  },
+  "capture": {
+    "message": "Save a screenshot of this page to SimpleDial"
+  },
+  "language": {
+    "message": "Language"
+  },
+  "systemLanguage": {
+    "message": "Use browser language"
+  },
+  "margins": {
+    "message": "Page margins (px, blank for default)"
+  },
+  "marginTop": {
+    "message": "Top"
+  },
+  "marginLeft": {
+    "message": "Left"
+  },
+  "refreshThumb": {
+    "message": "Refresh thumbnail"
+  },
+  "thumbPermission": {
+    "message": "Allow access to all sites to refresh website thumbnails."
+  },
+  "refreshingThumb": {
+    "message": "Loading the site and taking a screenshot…"
+  },
+  "openNew": {
+    "message": "Open sites in a new tab by default"
+  },
+  "restorePoints": {
+    "message": "Local restore points"
+  },
+  "noPoints": {
+    "message": "No restore points yet"
+  },
+  "restore": {
+    "message": "Restore"
+  },
+  "confirmRestore": {
+    "message": "Restore the selected configuration? Your current configuration will also be saved as a restore point."
+  },
+  "missingPoint": {
+    "message": "This restore point has expired."
+  },
+  "restored": {
+    "message": "Local configuration restored."
+  },
+  "httpsRequired": {
+    "message": "Enter an HTTPS URL without embedded credentials."
+  },
+  "allowImages": {
+    "message": "Allow HTTPS backgrounds and thumbnails. Displaying them sends requests to their image hosts."
+  },
+  "davDisclosure": {
+    "message": "Sync may send saved URLs, titles, screenshots, images and settings to the server below. Any username and app password are sent to that server for authentication."
+  },
+  "confirmDav": {
+    "message": "Allow this operation to transfer data to or from $value$?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "refreshDisclosure": {
+    "message": "Visit $value$ and save a screenshot locally?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "httpThumb": {
+    "message": "This image uses HTTP. Choose a working HTTPS URL or a local file."
+  },
+  "blockedThumb": {
+    "message": "Remote images are off. Enabling them contacts image hosts when showing remote thumbnails and backgrounds."
+  },
+  "enableImages": {
+    "message": "Allow remote images"
+  },
+  "thumbLoadFailed": {
+    "message": "Image could not be loaded. Check its URL or choose a local image."
+  },
+  "general": {
+    "message": "General"
+  },
+  "confirmDeletePoint": {
+    "message": "Permanently delete the restore point “$value$”?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "pointDeleted": {
+    "message": "Restore point deleted."
+  },
+  "positiveRatio": {
+    "message": "Enter a ratio greater than zero."
+  },
+  "pageActions": {
+    "message": "Page actions"
+  },
+  "hidePageActions": {
+    "message": "Hide the settings and add buttons (right-click an empty area to access them)"
+  },
+  "centerVertically": {
+    "message": "Center vertically"
+  },
+  "rowSpacing": {
+    "message": "Row gap (px)"
+  },
+  "slotTaken": {
+    "message": "This slot is already occupied. Choose another slot."
+  },
+  "addAtSlot": {
+    "message": "Add a site in slot $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "pendingImages": {
+    "message": "Remote images need your permission to contact their hosts."
+  },
+  "gridLayout": {
+    "message": "Grid"
+  },
+  "cardAppearance": {
+    "message": "Card appearance"
+  }
+}
