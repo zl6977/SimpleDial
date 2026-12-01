@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SimpleDial",
-  "version": "2612.1",
+  "version": "2612.2",
   "description": "__MSG_description__",
   "browser_specific_settings": {
     "gecko": {

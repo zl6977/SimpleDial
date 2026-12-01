@@ -2,6 +2,16 @@
 
 记录各版本对用户可见的变化，新版本条目追加在最前面。
 
+## 2612.2
+
+### English
+
+- The card editor previews thumbnails stored as local image data, including uploaded images and saved website screenshots. Selecting a new image updates the preview. Click Save to apply it.
+
+### 简体中文
+
+- 卡片编辑框会显示保存在本地的缩略图，包括上传的图片和已保存的网页截图。选择新图片后会更新预览，点击「保存」才会应用。
+
 ## 2612.1
 
 ### English

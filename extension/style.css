@@ -173,7 +173,7 @@ dialog input[type=checkbox] { flex: none; }
 .thumbnail-actions:not(:has(button:not([hidden]))) { display: none; }
 #thumbnail-status { flex-basis: 100%; margin: 0; font-size: .875rem; }
 #thumbnail-status:empty { position: absolute; }
-#screenshot-preview {
+#thumbnail-preview {
   display: block; max-width: 100%; max-height: 10rem;
   margin-block: 0 1rem; border: 1px solid #8885; border-radius: .45rem;
 }

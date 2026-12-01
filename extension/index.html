@@ -35,12 +35,12 @@
 <button type="button" id="enable-images" data-i18n="enableImages">Allow remote images</button>
 </div>
 <label><span data-i18n="thumbFile">Or choose a thumbnail file</span><input name="upload" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></label>
+<img id="thumbnail-preview" hidden alt="" data-i18n-aria="thumbnailPreview">
 <div class="thumbnail-actions">
 <button type="button" id="refresh-thumbnail" data-i18n="refreshThumb" aria-describedby="thumbnail-status">Use website screenshot</button>
 <button type="button" id="remove-thumbnail" data-i18n="clearThumb">Remove thumbnail</button>
 <p id="thumbnail-status" role="status"></p>
 </div>
-<img id="screenshot-preview" hidden alt="" data-i18n-aria="screenshotPreview">
 <label id="position-row"><span data-i18n="groupPosition">Position in group</span><input name="place" type="number" min="1" step="1"></label>
 <label id="site-group-row" hidden><span data-i18n="siteGroup">Group</span><select name="siteGroup"></select></label>
 <fieldset class="site-appearance"><legend data-i18n="cardAppearance">Card appearance</legend>

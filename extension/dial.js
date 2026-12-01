@@ -283,7 +283,7 @@ function saveCardAppearance(item) {
 function openEditor(item, slot) {
   editorSession++;
   draftThumbnail = undefined;
-  showScreenshotPreview('');
+  showThumbnailPreview(item?.thumbnail);
   $('#thumbnail-status').textContent = '';
   editorSlot = slot;
   const config = lastRenderData?.[0];
@@ -327,7 +327,7 @@ form.elements.siteGroup.onchange = () => {
 
 $('#remove-thumbnail').onclick = () => {
   draftThumbnail = '';
-  showScreenshotPreview('');
+  showThumbnailPreview();
   form.elements.picture.value = '';
   form.elements.upload.value = '';
   $('#remove-thumbnail').disabled = true;
@@ -335,17 +335,34 @@ $('#remove-thumbnail').onclick = () => {
   $('#thumbnail-status').textContent = msg('thumbRemovalPending');
 };
 
-function showScreenshotPreview(thumbnail) {
-  const preview = $('#screenshot-preview');
-  preview.hidden = !thumbnail;
-  if (thumbnail) preview.src = thumbnail;
+function showThumbnailPreview(thumbnail) {
+  const preview = $('#thumbnail-preview');
+  const image = displayImage(thumbnail, false);
+  preview.hidden = !image;
+  if (image) preview.src = image;
   else preview.removeAttribute('src');
 }
+
+form.elements.upload.onchange = async () => {
+  const upload = form.elements.upload;
+  const file = upload.files[0];
+  const session = editorSession;
+  const status = $('#thumbnail-status');
+  status.textContent = '';
+  showThumbnailPreview(draftThumbnail ?? editing?.thumbnail);
+  if (!file) return;
+  try {
+    const image = await localImage(file);
+    if (dialog.open && editorSession === session && upload.files[0] === file) showThumbnailPreview(image);
+  } catch (error) {
+    if (dialog.open && editorSession === session && upload.files[0] === file) status.textContent = error.message;
+  }
+};
 
 dialog.addEventListener('close', () => {
   if (dialog.open) return;
   draftThumbnail = undefined;
-  showScreenshotPreview('');
+  showThumbnailPreview();
 });
 
 $('#refresh-thumbnail').onclick = async event => {
@@ -371,7 +388,7 @@ $('#refresh-thumbnail').onclick = async event => {
     $('#picture-help').hidden = true;
     const removeButton = $('#remove-thumbnail');
     removeButton.hidden = removeButton.disabled = false;
-    showScreenshotPreview(thumbnail);
+    showThumbnailPreview(thumbnail);
     status.textContent = msg('screenshotPending');
   } catch (error) {
     if (isCurrentEditor()) status.textContent = error.message;

@@ -468,8 +468,8 @@
   "groupDeleted": {
     "message": "分组已删除，其中的卡片已移到默认分组。"
   },
-  "screenshotPreview": {
-    "message": "截图预览"
+  "thumbnailPreview": {
+    "message": "缩略图预览"
   },
   "screenshotPending": {
     "message": "截图已就绪，点击「保存」后应用。"

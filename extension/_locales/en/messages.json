@@ -468,8 +468,8 @@
   "groupDeleted": {
     "message": "Group deleted. Its cards are now in the default group."
   },
-  "screenshotPreview": {
-    "message": "Screenshot preview"
+  "thumbnailPreview": {
+    "message": "Thumbnail preview"
   },
   "screenshotPending": {
     "message": "Screenshot ready. Click Save to use it."
