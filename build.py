@@ -8,8 +8,8 @@ root = Path(__file__).resolve().parent
 source = root / 'extension'
 dist = root / 'dist'
 dist.mkdir(exist_ok=True)
-files = ('index.html', 'style.css', 'config.js', 'dial.js', 'settings.js', 'webdav.js',
-         'capture.js', 'i18n.js', '_locales/en/messages.json', '_locales/zh_CN/messages.json')
+files = ('new-tab.html', 'new-tab.css', 'config.js', 'urls.js', 'images.js', 'permissions.js', 'i18n.js', 'webdav.js', 'settings.js', 'cards.js', 'new-tab.js', 'backup.js',
+         'background.js', '_locales/en/messages.json', '_locales/zh_CN/messages.json')
 manifest = json.loads((source / 'manifest.json').read_text())
 
 
@@ -32,10 +32,9 @@ def package(name, metadata, generated):
 package('SimpleDial.xpi', manifest, {})
 chrome = dict(manifest)
 del chrome['browser_specific_settings']
-chrome.update(background={'service_worker': 'worker.js'}, minimum_chrome_version='123',
-              options_ui={'page': 'options.html', 'open_in_tab': True})
+chrome.update(background={'service_worker': 'background.js', 'type': 'module'}, minimum_chrome_version='123',
+              options_ui={'page': 'open-settings.html', 'open_in_tab': True})
 package('SimpleDial-chrome.zip', chrome, {
-    'worker.js': "importScripts('i18n.js', 'config.js', 'capture.js');\n",
-    'options.html': '<!doctype html><meta charset="utf-8"><title>SimpleDial</title><script src="options.js"></script>',
-    'options.js': "location.replace('index.html#settings');\n",
+    'open-settings.html': '<!doctype html><meta charset="utf-8"><title>SimpleDial</title><script src="open-settings.js"></script>',
+    'open-settings.js': "location.replace('new-tab.html#settings');\n",
 })

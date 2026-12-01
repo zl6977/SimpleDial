@@ -1,19 +1,23 @@
+import {addCard, saveCardScreenshot} from './cards.js';
+import {extensionApi, msg} from './i18n.js';
+import {requireHttpOrHttpsUrl, requireHttpsUrlWithoutCredentials} from './urls.js';
+import {initializeConfig, readConfig, updateConfig} from './config.js';
+import {externalImagesAllowed, setExternalImages} from './permissions.js';
+
+const screenshotOptions = {format: 'jpeg', quality: 65};
+
+extensionApi.runtime.onInstalled.addListener(async ({reason}) => {
+  if (reason === 'install') await initializeConfig(config => addCard(config, 'https://example.com/', msg('starterSiteTitle')));
+});
+
 extensionApi.action.onClicked.addListener(async tab => {
   if (tab.incognito) return;
   try {
-    const url = webUrl(tab.url).href;
-    const thumbnail = await extensionApi.tabs.captureVisibleTab(tab.windowId, {format: 'jpeg', quality: 65});
+    const page = requireHttpOrHttpsUrl(tab.url);
+    const thumbnail = await extensionApi.tabs.captureVisibleTab(tab.windowId, screenshotOptions);
     const [active] = await extensionApi.tabs.query({active: true, windowId: tab.windowId});
     if (active?.id !== tab.id || (await extensionApi.tabs.get(tab.id)).url !== tab.url) throw Error();
-    await updateConfig(config => {
-      let item = config.dials.find(dial => new URL(dial.url).href === url);
-      if (!item) {
-        item = createDial(config, url, tab.title || '');
-        config.dials.push(item);
-      }
-      item.thumbnail = thumbnail;
-      return config;
-    });
+    await updateConfig(config => saveCardScreenshot(config, page, tab.title, thumbnail));
     await extensionApi.action.setBadgeText({tabId: tab.id, text: '✓'});
     await extensionApi.action.setTitle({tabId: tab.id, title: msg('captureOk')});
   } catch {
@@ -23,10 +27,10 @@ extensionApi.action.onClicked.addListener(async tab => {
 });
 
 async function refreshThumbnail(id, originalUrl) {
-  const site = (await readConfig()).dials.find(item => item.id === id && item.url === originalUrl);
+  const site = (await readConfig()).cards.find(item => item.id === id && item.url === originalUrl);
   if (!site || !await externalImagesAllowed()) return false;
   if (!await extensionApi.permissions.contains({origins: ['<all_urls>']})) return false;
-  const url = httpsUrl(site.url).href;
+  const url = requireHttpsUrlWithoutCredentials(site.url.trim()).href;
   const backgroundCapture = typeof extensionApi.tabs.captureTab === 'function';
   const tab = backgroundCapture
     ? await extensionApi.tabs.create({url, active: false})
@@ -38,10 +42,9 @@ async function refreshThumbnail(id, originalUrl) {
       if (state.incognito) return false;
       if (state.status === 'complete') {
         if (!/^https:\/\//i.test(state.url) || (!backgroundCapture && !state.active)) return false;
-        const options = {format: 'jpeg', quality: 65};
         const thumbnail = backgroundCapture
-          ? await extensionApi.tabs.captureTab(tab.id, options)
-          : await extensionApi.tabs.captureVisibleTab(tab.windowId, options);
+          ? await extensionApi.tabs.captureTab(tab.id, screenshotOptions)
+          : await extensionApi.tabs.captureVisibleTab(tab.windowId, screenshotOptions);
         const after = await extensionApi.tabs.get(tab.id);
         return after.url === state.url && (backgroundCapture || after.active) ? thumbnail : false;
       }

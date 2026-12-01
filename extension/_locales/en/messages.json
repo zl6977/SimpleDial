@@ -23,11 +23,17 @@
   "empty": {
     "message": "Add your first site to see it on your new tab page."
   },
+  "starterSiteTitle": {
+    "message": "Example site"
+  },
   "url": {
     "message": "URL"
   },
-  "name": {
-    "message": "Name (optional)"
+  "siteTitle": {
+    "message": "Title"
+  },
+  "siteTitleHelp": {
+    "message": "Shown when no thumbnail is set. Defaults to the hostname."
   },
   "thumbUrl": {
     "message": "Thumbnail URL"
@@ -37,9 +43,6 @@
   },
   "clearThumb": {
     "message": "Remove thumbnail"
-  },
-  "groupPosition": {
-    "message": "Position in group"
   },
   "remove": {
     "message": "Delete"
@@ -65,14 +68,14 @@
   "appearance": {
     "message": "Background"
   },
-  "backupSync": {
-    "message": "Backup & sync"
+  "backupSettings": {
+    "message": "Backup"
   },
   "backup": {
     "message": "File backup"
   },
   "webdav": {
-    "message": "WebDAV sync"
+    "message": "WebDAV backup"
   },
   "columns": {
     "message": "Columns"
@@ -135,10 +138,13 @@
     "message": "Username"
   },
   "appPassword": {
-    "message": "App password (for this session)"
+    "message": "App password"
   },
-  "sync": {
-    "message": "Sync"
+  "rememberDavPassword": {
+    "message": "Remember app password until the browser closes"
+  },
+  "forgetDavPasswordFailed": {
+    "message": "Could not forget the app password. Close the browser to clear it."
   },
   "pull": {
     "message": "Download and replace local data"
@@ -147,7 +153,7 @@
     "message": "Upload and replace remote data"
   },
   "changedRemote": {
-    "message": "The remote file changed during sync. Try again."
+    "message": "The remote file changed during the upload. Try again."
   },
   "httpError": {
     "message": "The server returned HTTP $value$.",
@@ -157,17 +163,11 @@
       }
     }
   },
-  "inSync": {
-    "message": "Already in sync."
-  },
-  "conflict": {
-    "message": "The copies differ. Choose upload or download to resolve the conflict."
-  },
   "missingRemote": {
     "message": "The remote file does not exist."
   },
   "changedLocal": {
-    "message": "Local data changed. Sync again."
+    "message": "Local data changed during the download. Try again."
   },
   "downloaded": {
     "message": "Downloaded from WebDAV."
@@ -182,22 +182,32 @@
     "message": "Grant site access to connect to this WebDAV server."
   },
   "confirmPull": {
-    "message": "Replace your local configuration with the remote file?"
+    "message": "Replace your local configuration with the file at $value$?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "confirmPush": {
-    "message": "Replace the remote file with your local configuration?"
+    "message": "Upload your local configuration to $value$ and replace any existing file?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
-  "syncing": {
-    "message": "Syncing…"
+  "davTransferring": {
+    "message": "Transferring…"
   },
-  "syncFailed": {
-    "message": "Sync failed."
-  },
-  "moveFailed": {
-    "message": "Could not move the site. Try again."
+  "davTransferFailed": {
+    "message": "WebDAV transfer failed."
   },
   "readFailed": {
     "message": "Could not load sites. Reopen the new tab page."
+  },
+  "moveFailed": {
+    "message": "Could not rearrange the cards. Try again."
   },
   "editSite": {
     "message": "Edit site"
@@ -207,9 +217,6 @@
   },
   "deleteFailed": {
     "message": "Could not delete the site. Try again."
-  },
-  "invalidUrl": {
-    "message": "Enter a valid HTTP or HTTPS URL."
   },
   "saveFailed": {
     "message": "Could not save. Try again."
@@ -224,13 +231,13 @@
     "message": "Enter an HTTP or HTTPS URL."
   },
   "configFields": {
-    "message": "Configuration must contain dials, groups and preferences."
+    "message": "Configuration must contain cards, groups and preferences."
   },
   "invalidGroup": {
     "message": "Invalid or duplicate group ID."
   },
   "invalidSite": {
-    "message": "Invalid site entry. Check its ID, group, name and position."
+    "message": "Invalid site entry. Check its group, title, and URL."
   },
   "invalidBackground": {
     "message": "Invalid background configuration."
@@ -240,6 +247,9 @@
   },
   "imageType": {
     "message": "Choose a PNG, JPEG, WebP, GIF or AVIF image."
+  },
+  "thumbnailImageType": {
+    "message": "Choose a PNG, JPEG, WebP, GIF, AVIF or SVG thumbnail."
   },
   "readImageFailed": {
     "message": "Could not read the image."
@@ -289,7 +299,7 @@
     "message": "Could not save the layout."
   },
   "description": {
-    "message": "Manage sites on your new tab page and sync through your own WebDAV server."
+    "message": "Manage sites on your new tab page and back them up to your own WebDAV server."
   },
   "capture": {
     "message": "Save a screenshot of this page to SimpleDial"
@@ -346,15 +356,7 @@
     "message": "Allow HTTPS backgrounds, thumbnails, and website screenshots."
   },
   "davDisclosure": {
-    "message": "Sync may send saved URLs, titles, screenshots, images and settings to the server below. Any username and app password are sent to that server for authentication."
-  },
-  "confirmDav": {
-    "message": "Allow this operation to transfer data to or from $value$?",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
+    "message": "Uploads send saved URLs, titles, screenshots, images, and settings to the server below. The server receives your credentials for authentication."
   },
   "httpThumb": {
     "message": "This image uses HTTP. Choose a working HTTPS URL or a local file."
@@ -396,17 +398,6 @@
   },
   "rowSpacing": {
     "message": "Row gap (px)"
-  },
-  "slotTaken": {
-    "message": "This slot is already occupied. Choose another slot."
-  },
-  "addAtSlot": {
-    "message": "Add a site in slot $value$",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
   },
   "gridLayout": {
     "message": "Grid"

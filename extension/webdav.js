@@ -1,31 +1,12 @@
-const dav = $('#dav');
-const davStatus = $('#dav-status');
+import {extensionApi, msg} from './i18n.js';
+import {requireHttpsUrlWithoutCredentials} from './urls.js';
+import {transferAllowed, requestTransfer} from './permissions.js';
+import {storage, readConfig} from './config.js';
+import {backupConfig, validateImportedConfig, replaceWithRestorePoint} from './backup.js';
+import {loadSettings, preferences} from './settings.js';
+import {$} from './cards.js';
 
-$('#tab-backup').addEventListener('focus', async () => {
-  if (dav.endpoint.value) return;
-  const {davConnection} = await storage.get('davConnection');
-  if (davConnection && !dav.endpoint.value) {
-    dav.endpoint.value = davConnection.endpoint;
-    dav.user.value = davConnection.user;
-  }
-});
-preferences.addEventListener('close', () => { dav.secret.value = ''; });
-
-async function digest(config) {
-  const bytes = new TextEncoder().encode(JSON.stringify(config));
-  const hash = await crypto.subtle.digest('SHA-256', bytes);
-  return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
-}
-
-function davCategories(user, secret, mode) {
-  const categories = mode === 'pull' ? [] : ['bookmarksInfo', 'websiteContent'];
-  if (user || secret) categories.push('authenticationInfo');
-  return categories;
-}
-
-async function syncFile(url, user, secret, mode) {
-  httpsUrl(url);
-  const categories = davCategories(user, secret, mode);
+async function transferWebDavFile({endpoint, user}, secret, mode, categories) {
   const headers = new Headers();
   if (user || secret) {
     const bytes = new TextEncoder().encode(user + ':' + secret);
@@ -33,7 +14,7 @@ async function syncFile(url, user, secret, mode) {
   }
   async function request(method, body) {
     if (!await transferAllowed(categories)) throw Error(msg('permission'));
-    const response = await fetch(url, {method, body, headers, credentials: 'omit', redirect: 'error',
+    const response = await fetch(endpoint, {method, body, headers, credentials: 'omit', redirect: 'error',
       cache: 'no-store', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(45000)});
     if (!response.ok && !(method === 'GET' && response.status === 404)) {
       throw Error(response.status === 412 ? msg('changedRemote') : msg('httpError', String(response.status)));
@@ -41,64 +22,114 @@ async function syncFile(url, user, secret, mode) {
     return response;
   }
   const local = await readConfig();
-  const localHash = await digest(local);
-  const {davState} = await storage.get('davState');
-  const baseline = davState?.endpoint === url && davState.user === user ? davState : {};
   const response = await request('GET');
   const exists = response.status !== 404;
-  const remote = exists ? validateConfig(await response.json()) : null;
-  if (remote) remote.preferences = portablePreferences(remote.preferences);
-  const remoteHash = exists ? await digest(remote) : null;
-  let result = msg('inSync');
-  let agreed = localHash;
-  if (mode === 'sync' && localHash !== remoteHash) {
-    if (!exists && !baseline.hash) mode = 'push';
-    else if (exists && remoteHash === baseline.hash) mode = 'push';
-    else if (exists && localHash === baseline.hash) mode = 'pull';
-    else throw Error(msg('conflict'));
-  }
   if (mode === 'pull') {
     if (!exists) throw Error(msg('missingRemote'));
-    await replaceWithRestorePoint('webdav', async current => {
-      if (await digest(current) !== localHash) throw Error(msg('changedLocal'));
+    const remote = validateImportedConfig(await response.json());
+    await replaceWithRestorePoint('webdav', current => {
+      if (JSON.stringify(current) !== JSON.stringify(local)) throw Error(msg('changedLocal'));
       return remote;
     });
-    agreed = remoteHash;
-    result = msg('downloaded');
+    return msg('downloaded');
   }
-  if (mode === 'push') {
-    if (!exists) headers.set('If-None-Match', '*');
-    const tag = response.headers.get('ETag');
-    if (exists && tag && !tag.startsWith('W/')) headers.set('If-Match', tag);
-    headers.set('Content-Type', 'application/json');
-    await request('PUT', JSON.stringify(local));
-    result = msg('uploaded');
+  const tag = response.headers.get('ETag');
+  // Upload only needs the status and ETag from the preflight GET.
+  await response.body?.cancel().catch(() => {});
+  if (!exists) headers.set('If-None-Match', '*');
+  else if (tag && !tag.startsWith('W/')) headers.set('If-Match', tag);
+  headers.set('Content-Type', 'application/json');
+  await request('PUT', JSON.stringify(backupConfig(local)));
+  return msg('uploaded');
+}
+
+const dav = $('#dav');
+const davStatus = $('#dav-status');
+const davSessionStorage = extensionApi.storage.session;
+let davFormVersion = 0;
+
+$('#tab-backup').addEventListener('focus', async () => {
+  if (dav.endpoint.value) return;
+  const version = ++davFormVersion;
+  try {
+    const [{davConnection}, {davSessionPassword}] = await Promise.all([
+      storage.get('davConnection'),
+      davSessionStorage.get('davSessionPassword'),
+    ]);
+    if (version !== davFormVersion || !davConnection) return;
+    dav.endpoint.value = davConnection.endpoint;
+    dav.user.value = davConnection.user;
+    if (davSessionPassword?.endpoint === davConnection.endpoint && davSessionPassword.user === davConnection.user) {
+      dav.secret.value = davSessionPassword.secret;
+      dav.rememberSecret.checked = true;
+    }
+  } catch {
+    if (version === davFormVersion) davStatus.textContent = msg('loadSettingsFailed');
   }
-  await storage.set({davState: {endpoint: url, user, hash: agreed}});
-  return result;
+});
+
+preferences.addEventListener('close', () => {
+  davFormVersion++;
+  dav.reset();
+});
+
+dav.oninput = event => {
+  davFormVersion++;
+  if (event.target === dav.endpoint || event.target === dav.user) {
+    dav.secret.value = '';
+    dav.rememberSecret.checked = false;
+  }
+};
+
+dav.rememberSecret.onchange = async () => {
+  if (dav.rememberSecret.checked) return;
+  try {
+    await davSessionStorage.remove('davSessionPassword');
+  } catch {
+    dav.rememberSecret.checked = true;
+    davStatus.textContent = msg('forgetDavPasswordFailed');
+  }
+};
+
+function davCategories(user, secret, mode) {
+  const categories = mode === 'pull' ? [] : ['websiteContent'];
+  if (user || secret) categories.push('authenticationInfo');
+  return categories;
 }
 
 dav.onsubmit = async event => {
   event.preventDefault();
-  const mode = event.submitter?.value || 'sync';
+  const mode = event.submitter?.value;
+  if (mode !== 'pull' && mode !== 'push') return;
   const buttons = [...dav.querySelectorAll('button')];
+  const controls = [...buttons, dav.endpoint, dav.user, dav.secret, dav.rememberSecret];
+  if (dav.rememberSecret.disabled) return;
+  controls.forEach(control => { control.disabled = true; });
   try {
-    const url = httpsUrl(dav.endpoint.value.trim());
-    if (url.username || url.password || url.hash || url.pathname.endsWith('/')) throw Error(msg('fileUrl'));
+    const url = requireHttpsUrlWithoutCredentials(dav.endpoint.value.trim());
+    if (url.hash || url.pathname.endsWith('/')) throw Error(msg('fileUrl'));
     const user = dav.user.value;
     const secret = dav.secret.value;
+    const rememberSecret = dav.rememberSecret.checked;
     const origin = url.protocol + '//' + url.hostname + '/*';
-    if (!confirm(msg('confirmDav', url.href))) return;
-    if (!await requestTransfer(davCategories(user, secret, mode), [origin])) throw Error(msg('permission'));
-    if (mode !== 'sync' && !confirm(mode === 'pull' ? msg('confirmPull') : msg('confirmPush'))) return;
-    buttons.forEach(button => { button.disabled = true; });
-    davStatus.textContent = msg('syncing');
-    await storage.set({davConnection: {endpoint: url.href, user}});
-    davStatus.textContent = await navigator.locks.request('webdav', () => syncFile(url.href, user, secret, mode));
-    if (preferences.open) await loadSettings();
+    const categories = davCategories(user, secret, mode);
+    if (!confirm(msg(mode === 'pull' ? 'confirmPull' : 'confirmPush', url.href))) return;
+    if (!await requestTransfer(categories, [origin])) throw Error(msg('permission'));
+    davStatus.textContent = msg('davTransferring');
+    davStatus.textContent = await navigator.locks.request('webdav', async () => {
+      const connection = {endpoint: url.href, user};
+      await storage.set({davConnection: connection});
+      if (rememberSecret && secret) {
+        await davSessionStorage.set({davSessionPassword: {...connection, secret}});
+      } else {
+        await davSessionStorage.remove('davSessionPassword');
+      }
+      return transferWebDavFile(connection, secret, mode, categories);
+    });
+    if (mode === 'pull' && preferences.open) await loadSettings();
   } catch (error) {
-    davStatus.textContent = error.message || msg('syncFailed');
+    davStatus.textContent = error.message || msg('davTransferFailed');
   } finally {
-    buttons.forEach(button => { button.disabled = false; });
+    controls.forEach(control => { control.disabled = false; });
   }
 };

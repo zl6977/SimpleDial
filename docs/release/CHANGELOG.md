@@ -2,6 +2,22 @@
 
 记录各版本对用户可见的变化，新版本条目追加在最前面。
 
+## 2612.3
+
+### English
+
+- **Card addresses** are saved as entered. Cards can open full addresses such as `about:blank`, `ftp://`, and `mailto:` when the browser supports them. Cards disable links for `javascript:`, `data:`, and `vbscript:` addresses. Card-editor screenshots, remote images, and WebDAV transfers require HTTPS. The toolbar can capture the current HTTP or HTTPS page.
+- **Backup fields** use `cards` for the card list and `preferences.cards` for default card appearance. Import also accepts older backups that use `dials` or store default card appearance under `preferences.bookmarks` or `preferences.dials`.
+
+- **Backups** are available under **Settings → Backup**, including file import, pasted JSON, and WebDAV upload and download.
+
+### 简体中文
+
+- **卡片地址**按原文保存。浏览器支持时，卡片可打开 `about:blank`、`ftp://` 和 `mailto:` 等完整地址。`javascript:`、`data:` 和 `vbscript:` 地址无法通过卡片打开。卡片编辑器截图、远程图片和 WebDAV 传输需要 HTTPS。工具栏可以截取当前 HTTP 或 HTTPS 页面。
+- **备份字段**使用 `cards` 保存卡片列表，使用 `preferences.cards` 保存默认卡片外观。导入也支持使用 `dials` 的旧备份，以及保存在 `preferences.bookmarks` 或 `preferences.dials` 里的旧版默认外观设置。
+
+- **备份**入口位于「设置 → 备份」，支持文件导入、粘贴 JSON，以及 WebDAV 上传和下载。
+
 ## 2612.2
 
 ### English
@@ -26,7 +42,7 @@
 
 #### Try the sample
 
-Download the [SimpleDial sample configuration](sample-config.json). Under **Settings → Backup & sync**, select **Import from file** or **Import from pasted text**. Confirming the import replaces your current cards and layout settings after creating a local restore point. The sample includes eight public sites with HTTPS logos, including GitHub, Google Translate, and Bilibili. To display the logos, turn on **Allow HTTPS backgrounds, thumbnails, and website screenshots** under **Settings → Background**.
+Download the [SimpleDial sample configuration](sample-config.json). In the current version, go to **Settings → Backup** and select **Import from file** or **Import from pasted text**. Confirming the import replaces your current cards and layout settings after creating a local restore point. The sample includes eight public sites with HTTPS logos, including GitHub, Google Translate, and Bilibili. To display the logos, turn on **Allow HTTPS backgrounds, thumbnails, and website screenshots** under **Settings → Background**.
 
 ### 简体中文
 
@@ -40,4 +56,4 @@ Download the [SimpleDial sample configuration](sample-config.json). Under **Sett
 
 #### 试用样例
 
-下载 [SimpleDial 样例配置](sample-config.json)，在 **设置 → 备份与同步** 选择「从文件导入」或「从粘贴文本导入」。确认后，SimpleDial 会先创建本地恢复点，再替换当前卡片和布局设置。样例包含 GitHub、Google 翻译、哔哩哔哩等八个公开网站和 HTTPS Logo。要显示 Logo，请在 **设置 → 背景** 开启「允许 HTTPS 背景、缩略图和网页截图」。
+下载 [SimpleDial 样例配置](sample-config.json)，在当前版本的「设置 → 备份」中选择「从文件导入」或「从粘贴文本导入」。确认后，SimpleDial 会先创建本地恢复点，再替换当前卡片和布局设置。样例包含 GitHub、Google 翻译、哔哩哔哩等八个公开网站和 HTTPS Logo。要显示 Logo，请在 **设置 → 背景** 开启「允许 HTTPS 背景、缩略图和网页截图」。

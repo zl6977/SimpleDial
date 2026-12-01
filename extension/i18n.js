@@ -1,9 +1,9 @@
-const extensionApi = globalThis.browser ?? globalThis.chrome;
+export const extensionApi = globalThis.browser ?? globalThis.chrome;
 let messages;
 let languageVersion = 0;
 const catalogs = new Map();
 
-function msg(key, substitutions) {
+export function msg(key, substitutions) {
   const entry = messages?.[key];
   if (!entry) return extensionApi.i18n.getMessage(key, substitutions);
   return entry.message.replace(/\$value\$/g, () => substitutions ?? '');

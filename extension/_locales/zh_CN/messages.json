@@ -23,11 +23,17 @@
   "empty": {
     "message": "添加第一个网站，下次打开新标签页即可访问。"
   },
+  "starterSiteTitle": {
+    "message": "示例网站"
+  },
   "url": {
     "message": "网址"
   },
-  "name": {
-    "message": "名称（可选）"
+  "siteTitle": {
+    "message": "标题"
+  },
+  "siteTitleHelp": {
+    "message": "无缩略图时显示，留空则使用主机名。"
   },
   "thumbUrl": {
     "message": "缩略图网址"
@@ -37,9 +43,6 @@
   },
   "clearThumb": {
     "message": "清除缩略图"
-  },
-  "groupPosition": {
-    "message": "组内位置"
   },
   "remove": {
     "message": "删除"
@@ -65,14 +68,14 @@
   "appearance": {
     "message": "背景"
   },
-  "backupSync": {
-    "message": "备份与同步"
+  "backupSettings": {
+    "message": "备份"
   },
   "backup": {
     "message": "配置备份"
   },
   "webdav": {
-    "message": "WebDAV 同步"
+    "message": "WebDAV 备份"
   },
   "columns": {
     "message": "列数"
@@ -135,10 +138,13 @@
     "message": "用户名"
   },
   "appPassword": {
-    "message": "应用密码（仅本次使用）"
+    "message": "应用密码"
   },
-  "sync": {
-    "message": "同步"
+  "rememberDavPassword": {
+    "message": "记住应用密码，直到退出浏览器"
+  },
+  "forgetDavPasswordFailed": {
+    "message": "无法清除已记住的应用密码。退出浏览器即可清除。"
   },
   "pull": {
     "message": "下载并替换本地"
@@ -147,7 +153,7 @@
     "message": "上传并替换远程"
   },
   "changedRemote": {
-    "message": "远程文件在同步期间已改变，请重试。"
+    "message": "远端文件在上传期间已改变，请重试。"
   },
   "httpError": {
     "message": "服务器返回 HTTP $value$",
@@ -157,17 +163,11 @@
       }
     }
   },
-  "inSync": {
-    "message": "两端一致。"
-  },
-  "conflict": {
-    "message": "两端尚未建立基准或均有变更。请选择上传或下载。"
-  },
   "missingRemote": {
     "message": "远程文件不存在。"
   },
   "changedLocal": {
-    "message": "本地数据已改变，请重新同步。"
+    "message": "本地数据在下载期间已改变，请重试。"
   },
   "downloaded": {
     "message": "已从 WebDAV 下载。"
@@ -182,22 +182,32 @@
     "message": "访问此 WebDAV 服务器需要站点权限。"
   },
   "confirmPull": {
-    "message": "用远程文件替换本地配置？"
+    "message": "用 $value$ 上的文件替换本地配置？",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "confirmPush": {
-    "message": "用本地配置替换远程文件？"
+    "message": "将本地配置上传到 $value$ 并覆盖已有文件？",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
-  "syncing": {
-    "message": "正在同步…"
+  "davTransferring": {
+    "message": "正在传输…"
   },
-  "syncFailed": {
-    "message": "同步失败。"
-  },
-  "moveFailed": {
-    "message": "移动失败，请重试。"
+  "davTransferFailed": {
+    "message": "WebDAV 传输失败。"
   },
   "readFailed": {
     "message": "读取网站失败，请重新打开新标签页。"
+  },
+  "moveFailed": {
+    "message": "调整卡片顺序失败，请重试。"
   },
   "editSite": {
     "message": "编辑网站"
@@ -207,9 +217,6 @@
   },
   "deleteFailed": {
     "message": "删除失败，请重试。"
-  },
-  "invalidUrl": {
-    "message": "请输入有效的 HTTP 或 HTTPS 网址。"
   },
   "saveFailed": {
     "message": "保存失败，请重试。"
@@ -224,13 +231,13 @@
     "message": "请输入 HTTP 或 HTTPS 网址。"
   },
   "configFields": {
-    "message": "配置需要 dials、groups 和 preferences。"
+    "message": "配置需要 cards、groups 和 preferences。"
   },
   "invalidGroup": {
     "message": "分组 ID 无效或重复。"
   },
   "invalidSite": {
-    "message": "网站记录无效，请检查 ID、分组、名称和顺序。"
+    "message": "网站记录无效，请检查分组、标题和网址。"
   },
   "invalidBackground": {
     "message": "背景配置格式无效。"
@@ -240,6 +247,9 @@
   },
   "imageType": {
     "message": "请选择 PNG、JPEG、WebP、GIF 或 AVIF 图片。"
+  },
+  "thumbnailImageType": {
+    "message": "请选择 PNG、JPEG、WebP、GIF、AVIF 或 SVG 缩略图。"
   },
   "readImageFailed": {
     "message": "读取图片失败。"
@@ -289,7 +299,7 @@
     "message": "保存布局失败。"
   },
   "description": {
-    "message": "管理新标签页上的网站卡片，可通过自己的 WebDAV 服务器同步。"
+    "message": "管理新标签页上的网站卡片，并备份到自己的 WebDAV 服务器。"
   },
   "capture": {
     "message": "保存当前网页的截图到 SimpleDial"
@@ -346,15 +356,7 @@
     "message": "允许 HTTPS 背景、缩略图和网页截图。"
   },
   "davDisclosure": {
-    "message": "同步可能向下方服务器发送收藏的网址、标题、截图、图片和设置。填写的用户名和应用密码会发送到该服务器进行认证。"
-  },
-  "confirmDav": {
-    "message": "允许本次连接到 $value$ 并按所选方式传输数据？",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
+    "message": "上传会向下方服务器发送保存的网址、标题、截图、图片和设置。服务器会接收凭据以验证身份。"
   },
   "httpThumb": {
     "message": "此图片地址使用 HTTP。请换成可用的 HTTPS 地址，或选择本地图片。"
@@ -396,17 +398,6 @@
   },
   "rowSpacing": {
     "message": "行间距（像素）"
-  },
-  "slotTaken": {
-    "message": "此卡位已被占用，请选择其他位置。"
-  },
-  "addAtSlot": {
-    "message": "在第 $value$ 个卡位添加网站",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
   },
   "gridLayout": {
     "message": "网格排列"

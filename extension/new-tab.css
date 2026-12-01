@@ -18,7 +18,7 @@ header, footer { display: flex; align-items: center; gap: .6rem; }
 }
 .page-actions button:hover, .page-actions button:focus-visible { background: Canvas; box-shadow: 0 0 0 1px currentColor; }
 .page-actions svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-button, input { font: inherit; padding: .45rem .7rem; border: 1px solid #8888; border-radius: .45rem; }
+button, input, .site-title-field textarea { font: inherit; padding: .45rem .7rem; border: 1px solid #8888; border-radius: .45rem; }
 button { cursor: pointer; }
 button[type=submit] { background: #235d48; color: white; }
 section { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .8rem; }
@@ -39,8 +39,14 @@ footer { justify-content: flex-end; }
 #empty { background: Canvas; padding: .25rem .65rem; border-radius: .4rem; }
 select { display: block; font: inherit; margin: .3rem 0 1rem; }
 input[type=color] { height: 2.5rem; }
-article { display: grid; min-width: 0; padding: .6rem; align-content: start; align-items: center; gap: .6rem; }
-.preview { position: relative; display: grid; place-items: center; aspect-ratio: var(--ratio, 16/9); background: var(--card-bg, light-dark(#e6eee9,#26392e)); color: var(--card-text, light-dark(#295842,#bfdec7)); font-size: 2rem; border-radius: .45rem; overflow: hidden; margin-bottom: .45rem; }
+article { display: grid; min-width: 0; padding: .6rem; align-content: start; }
+.preview {
+  position: relative; display: grid; place-items: center; aspect-ratio: var(--ratio, 16/9);
+  background: var(--card-bg, light-dark(#e6eee9,#26392e)); color: var(--card-text, light-dark(#295842,#bfdec7));
+  font-size: 1.375rem; line-height: 1.2; text-align: center; overflow-wrap: anywhere;
+  white-space: pre-wrap; tab-size: 4;
+  border-radius: .45rem; overflow: hidden; margin-bottom: .45rem;
+}
 .preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--card-bg, Canvas); pointer-events: none; }
 nav { margin-top: 1rem; text-align: center; }
 input[type=checkbox] { display: inline; width: auto; }
@@ -87,18 +93,17 @@ input[type=checkbox] { display: inline; width: auto; }
 .settings-content { padding: clamp(.75rem, 3vw, 1.65rem); overflow: auto; }
 .settings-content h3, .settings-heading h2 { font-size: 1.2rem; }
 .settings-content button { max-width: 100%; }
-.settings-content button:not([type=submit]):not(#dav [value=sync]), .settings-heading #close {
+.settings-content button:not([type=submit]), .settings-heading #close, #dav button {
   background: Canvas;
   color: CanvasText;
   border: 1px solid #8886;
 }
-.settings-content button:not([type=submit]):not(#dav [value=sync]):hover:enabled,
-.settings-heading #close:hover {
+.settings-content button:not([type=submit]):hover:enabled,
+.settings-heading #close:hover, #dav button:hover:enabled {
   background: color-mix(in srgb, CanvasText 6%, Canvas);
   border-color: #888a;
 }
 #dav button { margin-block-end: .35rem; }
-#dav [value=sync] { background: #235d48; color: white; }
 .settings-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
 .settings-heading h2 { margin: 0; }
 #feedback:empty { margin: 0; }
@@ -113,7 +118,7 @@ input[type=checkbox] { display: inline; width: auto; }
   border-radius: .45rem; font: .9rem/1.5 monospace;
 }
 .settings-heading #close { font-weight: 600; }
-.settings-content .sync-heading { margin-top: 1.5rem; border-top: 1px solid #8885; padding-top: 1.25rem; }
+.settings-content .backup-heading { margin-top: 1.5rem; border-top: 1px solid #8885; padding-top: 1.25rem; }
 
 body.center-vertically {
   box-sizing: border-box; min-height: 100dvh; display: grid;
@@ -133,7 +138,7 @@ dialog label {
   margin-bottom: .8rem;
 }
 dialog label > span { min-width: 0; overflow-wrap: anywhere; }
-dialog label > :is(input, select) { min-width: 0; max-width: 100%; margin: 0; }
+dialog label > :is(input, select, textarea) { min-width: 0; max-width: 100%; margin: 0; }
 dialog label > select { justify-self: start; }
 dialog label > input[type=color] { width: 4rem; }
 dialog label:has(> input[type=checkbox]) { display: flex; align-items: center; }
@@ -151,6 +156,9 @@ dialog input[type=checkbox] { flex: none; }
 }
 
 #site-editor { box-sizing: border-box; width: min(46rem, 94vw); }
+.site-title-field { row-gap: .25rem; }
+.site-title-field textarea { box-sizing: border-box; width: 100%; resize: vertical; }
+#site-title-help { grid-column: 2; font-size: .8125rem; line-height: 1.4; white-space: normal; overflow-wrap: anywhere; }
 #site-editor button {
   min-height: 1.75rem;
   padding: .25rem .55rem;
@@ -184,14 +192,6 @@ dialog input[type=checkbox] { flex: none; }
 }
 #page-menu button { display: block; width: 100%; text-align: start; color: inherit; background: transparent; border: 0; }
 #page-menu button:is(:hover, :focus-visible) { background: color-mix(in srgb, CanvasText 10%, Canvas); }
-
-.empty-slot {
-  box-sizing: border-box; aspect-ratio: var(--ratio); min-width: 0;
-  border: 1px dashed color-mix(in srgb, CanvasText 24%, transparent);
-  border-radius: .8rem; background: color-mix(in srgb, Canvas 30%, transparent);
-}
-
-.empty-slot:hover, .empty-slot:focus-visible { border-color: currentColor; }
 
 #cards article { background-color: var(--card-bg, Canvas); color: var(--card-text, CanvasText); }
 dialog input[type=number] { text-align: right; font-variant-numeric: tabular-nums; }

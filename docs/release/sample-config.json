@@ -1,10 +1,8 @@
 {
-  "dials": [
+  "cards": [
     {
       "id": 1,
       "idgroup": 0,
-      "position": 0,
-      "slotIndex": 0,
       "title": "GitHub",
       "url": "https://github.com/",
       "thumbnail": "https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png",
@@ -13,8 +11,6 @@
     {
       "id": 2,
       "idgroup": 0,
-      "position": 1,
-      "slotIndex": 1,
       "title": "Google Translate",
       "url": "https://translate.google.com/",
       "thumbnail": "https://www.gstatic.com/marketing-cms/df/f8/bb8f34744545a14b8a800ad7845a/translate-logo.webp",
@@ -23,8 +19,6 @@
     {
       "id": 3,
       "idgroup": 0,
-      "position": 2,
-      "slotIndex": 2,
       "title": "哔哩哔哩",
       "url": "https://www.bilibili.com/",
       "thumbnail": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b7/Bilibili_logo.svg/3840px-Bilibili_logo.svg.png",
@@ -33,8 +27,6 @@
     {
       "id": 4,
       "idgroup": 0,
-      "position": 3,
-      "slotIndex": 3,
       "title": "京东",
       "url": "https://www.jd.com/",
       "thumbnail": "https://misc.360buyimg.com/lib/img/e/logo-201305-b.png",
@@ -43,8 +35,6 @@
     {
       "id": 5,
       "idgroup": 0,
-      "position": 4,
-      "slotIndex": 4,
       "title": "新浪",
       "url": "https://www.sina.com.cn/",
       "thumbnail": "https://i1.sinaimg.cn/dy/deco/2013/0329/logo/LOGO_2x.png",
@@ -53,8 +43,6 @@
     {
       "id": 6,
       "idgroup": 0,
-      "position": 5,
-      "slotIndex": 5,
       "title": "Google",
       "url": "https://www.google.com/",
       "thumbnail": "https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png",
@@ -63,8 +51,6 @@
     {
       "id": 7,
       "idgroup": 0,
-      "position": 6,
-      "slotIndex": 6,
       "title": "Gitee",
       "url": "https://gitee.com/",
       "thumbnail": "https://help.gitee.com/img/logo-black.svg",
@@ -73,8 +59,6 @@
     {
       "id": 8,
       "idgroup": 0,
-      "position": 7,
-      "slotIndex": 7,
       "title": "QQ 邮箱",
       "url": "https://mail.qq.com/",
       "thumbnail": "https://www.tencent.com/wp-content/uploads/2022/12/qq-mail-1.svg",
@@ -84,8 +68,7 @@
   "groups": [
     {
       "id": 0,
-      "title": "Home",
-      "position": 0
+      "title": "Home"
     }
   ],
   "preferences": {
@@ -95,7 +78,8 @@
     "rowSpacing": 12,
     "maxWidth": 1120,
     "centeredLayout": true,
-    "bookmarks": {
+    "defaultGroupName": "Home",
+    "cards": {
       "showTitle": true,
       "thumbnailRatio": 1.75
     }
