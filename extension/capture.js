@@ -24,8 +24,8 @@ extensionApi.action.onClicked.addListener(async tab => {
 
 async function refreshThumbnail(id, originalUrl) {
   const site = (await readConfig()).dials.find(item => item.id === id && item.url === originalUrl);
-  if (!site) return false;
-  if (!await transferAllowed(['browsingActivity'])) return false;
+  if (!site || !await externalImagesAllowed()) return false;
+  if (!await extensionApi.permissions.contains({origins: ['<all_urls>']})) return false;
   const url = httpsUrl(site.url).href;
   const backgroundCapture = typeof extensionApi.tabs.captureTab === 'function';
   const tab = backgroundCapture
@@ -36,21 +36,14 @@ async function refreshThumbnail(id, originalUrl) {
     while (Date.now() < deadline) {
       const state = await extensionApi.tabs.get(tab.id);
       if (state.incognito) return false;
-      if (state.status === 'complete' && /^https:\/\//i.test(state.url)) {
+      if (state.status === 'complete') {
+        if (!/^https:\/\//i.test(state.url) || (!backgroundCapture && !state.active)) return false;
         const options = {format: 'jpeg', quality: 65};
-        if (!backgroundCapture && !state.active) return false;
         const thumbnail = backgroundCapture
           ? await extensionApi.tabs.captureTab(tab.id, options)
           : await extensionApi.tabs.captureVisibleTab(tab.windowId, options);
         const after = await extensionApi.tabs.get(tab.id);
-        if (after.url !== state.url || (!backgroundCapture && !after.active)) return false;
-        await updateConfig(config => {
-          const item = config.dials.find(item => item.id === id && item.url === originalUrl);
-          if (!item) throw Error();
-          item.thumbnail = thumbnail;
-          return config;
-        });
-        return true;
+        return after.url === state.url && (backgroundCapture || after.active) ? thumbnail : false;
       }
       await new Promise(resolve => setTimeout(resolve, 250));
     }
@@ -67,6 +60,6 @@ extensionApi.runtime.onMessage.addListener((message, sender, respond) => {
 
 extensionApi.permissions.onRemoved.addListener(removed => {
   if (removed.data_collection?.includes('browsingActivity')) {
-    return storage.set({allowExternalImages: false});
+    return setExternalImages(false);
   }
 });

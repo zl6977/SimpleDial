@@ -40,7 +40,6 @@ extensionApi.storage.onChanged.addListener((changes, area) => {
     applyLanguage(changes.preferences.newValue?.language);
   }
 });
-const initialLanguageVersion = languageVersion;
-const languageReady = extensionApi.storage.local.get('preferences').then(({preferences}) => {
-  if (languageVersion === initialLanguageVersion) return applyLanguage(preferences?.language);
+extensionApi.storage.local.get('preferences').then(({preferences}) => {
+  if (languageVersion === 0) return applyLanguage(preferences?.language);
 });

@@ -16,3 +16,5 @@
 支持简体中文和英文。卡片和布局默认保存在本机，无需注册账号。
 
 首次安装默认开启 HTTPS 网络图片偏好，显示图片时会访问相应的图片主机；Firefox 还需获得授权。WebDAV 使用 HTTPS，上传时会将含缩略图的配置发送到你选择的服务器。
+
+可导入的配置样例见 [SimpleDial 的 GitHub 仓库](https://github.com/zl6977/SimpleDial)。

@@ -63,7 +63,7 @@
     "message": "Card layout"
   },
   "appearance": {
-    "message": "Images & background"
+    "message": "Background"
   },
   "backupSync": {
     "message": "Backup & sync"
@@ -215,7 +215,7 @@
     "message": "Could not save. Try again."
   },
   "captureOk": {
-    "message": "Screenshot saved to SimpleDial"
+    "message": "Card thumbnail updated."
   },
   "captureFailed": {
     "message": "Could not capture this page. Try again on a regular web page."
@@ -310,7 +310,7 @@
     "message": "Left"
   },
   "refreshThumb": {
-    "message": "Refresh thumbnail"
+    "message": "Use website screenshot"
   },
   "thumbPermission": {
     "message": "Allow access to all sites to refresh website thumbnails."
@@ -343,21 +343,13 @@
     "message": "Enter an HTTPS URL without embedded credentials."
   },
   "allowImages": {
-    "message": "Allow HTTPS backgrounds and thumbnails. Displaying them sends requests to their image hosts."
+    "message": "Allow HTTPS backgrounds, thumbnails, and website screenshots."
   },
   "davDisclosure": {
     "message": "Sync may send saved URLs, titles, screenshots, images and settings to the server below. Any username and app password are sent to that server for authentication."
   },
   "confirmDav": {
     "message": "Allow this operation to transfer data to or from $value$?",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  },
-  "refreshDisclosure": {
-    "message": "Visit $value$ and save a screenshot locally?",
     "placeholders": {
       "value": {
         "content": "$1"
@@ -416,13 +408,73 @@
       }
     }
   },
-  "pendingImages": {
-    "message": "Remote images need your permission to contact their hosts."
-  },
   "gridLayout": {
     "message": "Grid"
   },
   "cardAppearance": {
     "message": "Card appearance"
+  },
+  "thumbRemovalPending": {
+    "message": "Save to remove the thumbnail."
+  },
+  "cardColor": {
+    "message": "Card background"
+  },
+  "themeDefault": {
+    "message": "Use theme default"
+  },
+  "useDefault": {
+    "message": "Use layout default"
+  },
+  "appearanceDefaults": {
+    "message": "Default card appearance"
+  },
+  "titleVisibility": {
+    "message": "Site title"
+  },
+  "show": {
+    "message": "Show"
+  },
+  "hide": {
+    "message": "Hide"
+  },
+  "chooseImportFile": {
+    "message": "Import from file"
+  },
+  "pasteImport": {
+    "message": "Import from pasted text"
+  },
+  "configText": {
+    "message": "Paste your configuration JSON"
+  },
+  "siteGroup": {
+    "message": "Group"
+  },
+  "newGroup": {
+    "message": "New group"
+  },
+  "groupName": {
+    "message": "Group name"
+  },
+  "groupNameRequired": {
+    "message": "Enter a group name."
+  },
+  "groupSaved": {
+    "message": "Group saved."
+  },
+  "confirmDeleteGroup": {
+    "message": "Delete this group and move its cards to the default group?"
+  },
+  "groupDeleted": {
+    "message": "Group deleted. Its cards are now in the default group."
+  },
+  "screenshotPreview": {
+    "message": "Screenshot preview"
+  },
+  "screenshotPending": {
+    "message": "Screenshot ready. Click Save to use it."
+  },
+  "enableImagesForScreenshot": {
+    "message": "Enable “Allow HTTPS backgrounds, thumbnails, and website screenshots” in Settings → Background."
   }
 }

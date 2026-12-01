@@ -1,6 +1,21 @@
 const preferences = $('#preferences');
 const feedback = $('#feedback');
 let savedImage = '';
+const saveTimers = new Map();
+
+function showSaveStatus(form, message) {
+  const status = form.querySelector('.save-actions [role=status]');
+  clearTimeout(saveTimers.get(status));
+  status.textContent = message ? msg(message) : '';
+  if (message) {
+    saveTimers.set(status, setTimeout(() => {
+      status.textContent = '';
+      saveTimers.delete(status);
+    }, 2000));
+  } else {
+    saveTimers.delete(status);
+  }
+}
 
 const settingsTabs = [...preferences.querySelectorAll('[role="tab"]')];
 
@@ -104,6 +119,7 @@ ratioInput.oninput = checkRatio;
 async function loadSettings() {
   if (previewLayout) { previewLayout = undefined; render(); }
   const config = await readConfig();
+  showGroups(config);
   const {image, color} = background(config);
   const layout = layoutSettings(config.preferences);
   const fields = $('#layout').elements;
@@ -157,6 +173,9 @@ async function localImage(file) {
 
 $('#appearance').onsubmit = async event => {
   event.preventDefault();
+  const form = event.currentTarget;
+  showSaveStatus(form);
+  feedback.textContent = '';
   try {
     let image = '';
     if ($('#source').value === 'remote') {
@@ -184,26 +203,44 @@ $('#appearance').onsubmit = async event => {
       return config;
     });
     savedImage = image;
-    feedback.textContent = msg('backgroundSaved');
+    showSaveStatus(form, 'backgroundSaved');
   } catch (error) {
     feedback.textContent = error.message;
   }
 };
 
-$('#import').onclick = () => $('#backup').click();
-$('#backup').onchange = async event => {
-  const file = event.target.files[0];
-  event.target.value = '';
-  if (!file) return;
+let importing = false;
+async function importConfig(readText) {
+  if (importing) return false;
+  importing = true;
+  const status = $('#import-status');
+  status.textContent = '';
   try {
-    const config = validateConfig(JSON.parse(await file.text()));
-    if (!confirm(msg('confirmImport', String(config.dials.length)))) return;
+    const config = validateConfig(JSON.parse((await readText()).trim()));
+    if (!confirm(msg('confirmImport', String(config.dials.length)))) return false;
     await replaceWithRestorePoint('importFile', () => config);
     await loadSettings();
-    feedback.textContent = msg('imported', String(config.dials.length));
+    status.textContent = msg('imported', String(config.dials.length));
+    return true;
   } catch (error) {
-    feedback.textContent = msg('importFailed', String(error.message));
+    status.textContent = msg('importFailed', String(error.message));
+    return false;
+  } finally {
+    importing = false;
   }
+}
+
+$('#import').onclick = () => $('#backup').click();
+$('#backup').onchange = event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (file) return importConfig(() => file.text());
+};
+$('#import-text').onsubmit = async event => {
+  event.preventDefault();
+  const field = $('#config-text');
+  const text = field.value;
+  if (await importConfig(() => text) && field.value === text) field.value = '';
 };
 
 $('#export').onclick = async () => {
@@ -248,6 +285,9 @@ preferences.addEventListener('close', () => {
 
 $('#layout').onsubmit = async event => {
   event.preventDefault();
+  const form = event.currentTarget;
+  showSaveStatus(form);
+  feedback.textContent = '';
   const {thumbnailRatio, showTitle, ...layout} = layoutFromForm();
   try {
     await updateConfig(config => {
@@ -255,11 +295,12 @@ $('#layout').onsubmit = async event => {
       for (const key of marginKeys) {
         if (layout[key] === null) delete config.preferences[key];
       }
-      Object.assign(config.preferences.bookmarks ??= {}, {thumbnailRatio, showTitle});
+      const bookmarks = config.preferences.bookmarks ??= {};
+      Object.assign(bookmarks, {thumbnailRatio, showTitle});
       return config;
     });
     showMarginDefaults();
-    feedback.textContent = msg('layoutSaved');
+    showSaveStatus(form, 'layoutSaved');
   } catch { feedback.textContent = msg('layoutFailed'); }
 };
 
@@ -335,7 +376,7 @@ async function refreshImageSwitch() {
 extensionApi.permissions.onAdded.addListener(refreshImageSwitch);
 extensionApi.permissions.onRemoved.addListener(refreshImageSwitch);
 extensionApi.storage.onChanged.addListener((changes, area) => {
-  if (area === 'local' && changes.allowExternalImages) refreshImageSwitch();
+  if (area === 'local' && (changes.allowExternalImages || changes.externalImagesOptIn)) refreshImageSwitch();
 });
 
 async function saveGeneralToggle(event) {
@@ -353,3 +394,67 @@ async function saveGeneralToggle(event) {
 }
 $('#openInNewTab').onchange = saveGeneralToggle;
 $('#hidePageActions').onchange = saveGeneralToggle;
+
+const groupFields = $('#manage-groups').elements;
+const groupStatus = $('#group-status');
+
+function showGroups(config, selected = groupFields.selectedGroup.value) {
+  const groups = sortedGroups(config);
+  groupFields.selectedGroup.replaceChildren(
+    new Option(msg('newGroup'), ''),
+    ...groups.map(group => new Option(group.title, group.id))
+  );
+  const group = groups.find(entry => String(entry.id) === selected);
+  groupFields.selectedGroup.value = group ? selected : '';
+  groupFields.groupName.value = group?.title ?? '';
+  $('#delete-group').disabled = !group || group.id === 0;
+}
+
+groupFields.selectedGroup.onchange = () => {
+  const selected = groupFields.selectedGroup.selectedOptions[0];
+  groupFields.groupName.value = selected.value ? selected.text : '';
+  $('#delete-group').disabled = !selected.value || selected.value === '0';
+  groupStatus.textContent = '';
+};
+
+$('#manage-groups').onsubmit = async event => {
+  event.preventDefault();
+  const title = groupFields.groupName.value.trim();
+  let selected = groupFields.selectedGroup.value;
+  if (!title) {
+    groupStatus.textContent = msg('groupNameRequired');
+    return;
+  }
+  try {
+    await updateConfig(config => {
+      if (selected === '') {
+        const id = Math.max(0, ...config.groups.map(group => group.id)) + 1;
+        const position = Math.max(0, ...config.groups.map(group => Number(group.position) || 0)) + 1;
+        if (!Number.isSafeInteger(id)) throw Error();
+        config.groups.push({id, title, position});
+        selected = String(id);
+      } else {
+        const group = config.groups.find(entry => String(entry.id) === selected);
+        if (!group) throw Error();
+        group.title = title;
+      }
+      return config;
+    });
+    showGroups(await readConfig(), selected);
+    groupStatus.textContent = msg('groupSaved');
+  } catch { groupStatus.textContent = msg('saveFailed'); }
+};
+
+$('#delete-group').onclick = async () => {
+  const id = Number(groupFields.selectedGroup.value);
+  if (!id || !confirm(msg('confirmDeleteGroup'))) return;
+  try {
+    await updateConfig(config => {
+      moveToGroup(config, orderedGroup(config, id), 0);
+      config.groups = config.groups.filter(group => group.id !== id);
+      return config;
+    });
+    showGroups(await readConfig(), '0');
+    groupStatus.textContent = msg('groupDeleted');
+  } catch { groupStatus.textContent = msg('deleteFailed'); }
+};

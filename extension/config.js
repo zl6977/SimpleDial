@@ -31,13 +31,18 @@ function httpsUrl(value) {
 
 async function setExternalImages(enabled) {
   const allowed = enabled && await requestTransfer(['browsingActivity']);
-  await storage.set({allowExternalImages: allowed});
+  await storage.set({allowExternalImages: allowed, externalImagesOptIn: allowed});
   return allowed;
 }
 
 async function externalImagesAllowed() {
-  const {allowExternalImages} = await storage.get('allowExternalImages');
-  return allowExternalImages === true && await transferAllowed(['browsingActivity']);
+  const {allowExternalImages, externalImagesOptIn} = await storage.get({
+    allowExternalImages: false,
+    externalImagesOptIn: false,
+  });
+  // Older versions could grant Firefox's data permission through the screenshot action.
+  return allowExternalImages === true && (!firefoxConsent || externalImagesOptIn === true)
+    && await transferAllowed(['browsingActivity']);
 }
 
 function displayImage(value, allowExternal) {
@@ -77,7 +82,7 @@ function portablePreferences(source = {}) {
     return Object.fromEntries(keys.filter(key => Object.hasOwn(object, key)).map(key => [key, object[key]]));
   }
   const result = pick(source, ['columns','rows','spacing','rowSpacing','maxWidth','centeredLayout','centerVertically','defaultGroupName','orderBy','openInNewTab','hidePageActions','language', ...marginKeys]);
-  if (source.bookmarks) result.bookmarks = pick(source.bookmarks, ['thumbnailRatio','showTitle']);
+  if (source.bookmarks) result.bookmarks = pick(source.bookmarks, ['thumbnailRatio','showTitle','cardColor']);
   if (source.theme) {
     result.theme = pick(source.theme, ['theme']);
     for (const mode of ['light','dark']) {
@@ -87,7 +92,18 @@ function portablePreferences(source = {}) {
   return result;
 }
 
+function migrateCardColor(config) {
+  const defaults = config.preferences.bookmarks;
+  if (!defaults || !Object.hasOwn(defaults, 'cardColor')) return config;
+  if (/^#[0-9a-f]{6}$/i.test(defaults.cardColor)) {
+    for (const item of config.dials) item.cardColor ??= defaults.cardColor;
+  }
+  delete defaults.cardColor;
+  return config;
+}
+
 function nativeData(config) {
+  migrateCardColor(config);
   const home = config.groups.find(group => group.id === 0);
   const preferences = portablePreferences(config.preferences);
   if (home) preferences.defaultGroupName = home.title;
@@ -107,7 +123,7 @@ async function readConfig() {
   await migrateSimpleDial();
   const data = await storage.get({bookmarks: [], groups: [], preferences: {}});
   const home = {id: 0, title: data.preferences.defaultGroupName || 'Home', position: 0};
-  return {dials: data.bookmarks, groups: [home, ...data.groups.filter(group => group.id !== 0)], preferences: portablePreferences(data.preferences)};
+  return migrateCardColor({dials: data.bookmarks, groups: [home, ...data.groups.filter(group => group.id !== 0)], preferences: portablePreferences(data.preferences)});
 }
 
 function updateConfig(change) {
@@ -171,12 +187,28 @@ function layoutSettings(p) {
   const ratio = Number(p.bookmarks?.thumbnailRatio);
   const margins = Object.fromEntries(marginKeys.map(key => [key, Number.isSafeInteger(p[key]) && p[key] >= 0 ? p[key] : null]));
   const spacing = number('spacing', 12, 0, 100);
-  return {...margins, showTitle: Boolean(Number(p.bookmarks?.showTitle ?? true)),
+  return {...margins,
+    showTitle: Boolean(Number(p.bookmarks?.showTitle ?? true)),
     thumbnailRatio: Number.isFinite(ratio) && ratio > 0 ? ratio : 1.75,
     columns: number('columns', 4, 1, 24), rows: number('rows', 0, 0, 50),
     spacing, rowSpacing: number('rowSpacing', spacing, 0, 100), maxWidth: number('maxWidth', 1120, 200, 6000),
     centerVertically: margins.marginTop === null && Boolean(Number(p.centerVertically)),
     centeredLayout: margins.marginLeft === null && (p.centeredLayout === undefined || Boolean(Number(p.centeredLayout)))};
+}
+
+function sortedGroups(config) {
+  return config.groups.slice().sort((a, b) => a.position - b.position);
+}
+
+function moveToGroup(config, items, group) {
+  const slots = groupSlots(config, group);
+  for (const [index, card] of slots) card.slotIndex = index;
+  let index = 0;
+  for (const item of items) {
+    while (slots.has(index)) index++;
+    item.idgroup = group;
+    item.slotIndex = item.position = index++;
+  }
 }
 
 function orderedGroup(config, group) {

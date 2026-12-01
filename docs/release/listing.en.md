@@ -16,3 +16,5 @@ Open a new tab and click a card to visit a favorite site. Drag cards to rearrang
 Available in English and Simplified Chinese. Cards and settings are stored on your device by default. No account is required.
 
 The HTTPS image preference starts enabled. Displaying remote images contacts their hosts; Firefox also requires your permission. WebDAV requires HTTPS; uploads send the saved configuration, including thumbnails, to the server you select.
+
+An importable sample configuration is available in the [SimpleDial GitHub repository](https://github.com/zl6977/SimpleDial).

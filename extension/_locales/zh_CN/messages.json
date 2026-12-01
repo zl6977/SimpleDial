@@ -63,7 +63,7 @@
     "message": "卡片布局"
   },
   "appearance": {
-    "message": "图片与背景"
+    "message": "背景"
   },
   "backupSync": {
     "message": "备份与同步"
@@ -215,7 +215,7 @@
     "message": "保存失败，请重试。"
   },
   "captureOk": {
-    "message": "截图已保存到 SimpleDial"
+    "message": "卡片封面已更新。"
   },
   "captureFailed": {
     "message": "截图失败，请在普通网页上重试"
@@ -310,7 +310,7 @@
     "message": "左"
   },
   "refreshThumb": {
-    "message": "刷新缩略图"
+    "message": "使用网页截图"
   },
   "thumbPermission": {
     "message": "刷新网站缩略图需要允许访问所有网站。"
@@ -343,21 +343,13 @@
     "message": "请输入 HTTPS 地址，并在单独的字段中填写凭据。"
   },
   "allowImages": {
-    "message": "允许加载 HTTPS 网络背景和缩略图。显示时会向图片地址所在的主机发送请求。"
+    "message": "允许 HTTPS 背景、缩略图和网页截图。"
   },
   "davDisclosure": {
     "message": "同步可能向下方服务器发送收藏的网址、标题、截图、图片和设置。填写的用户名和应用密码会发送到该服务器进行认证。"
   },
   "confirmDav": {
     "message": "允许本次连接到 $value$ 并按所选方式传输数据？",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  },
-  "refreshDisclosure": {
-    "message": "访问 $value$ 并在本地保存页面截图？",
     "placeholders": {
       "value": {
         "content": "$1"
@@ -416,13 +408,73 @@
       }
     }
   },
-  "pendingImages": {
-    "message": "显示这些网络图片需要你的授权，加载时会访问对应的图片主机。"
-  },
   "gridLayout": {
     "message": "网格排列"
   },
   "cardAppearance": {
     "message": "卡片外观"
+  },
+  "thumbRemovalPending": {
+    "message": "保存后将移除卡片封面。"
+  },
+  "cardColor": {
+    "message": "卡片背景色"
+  },
+  "themeDefault": {
+    "message": "使用主题默认色"
+  },
+  "useDefault": {
+    "message": "使用布局默认值"
+  },
+  "appearanceDefaults": {
+    "message": "新卡片默认外观"
+  },
+  "titleVisibility": {
+    "message": "网站标题"
+  },
+  "show": {
+    "message": "显示"
+  },
+  "hide": {
+    "message": "隐藏"
+  },
+  "chooseImportFile": {
+    "message": "从文件导入"
+  },
+  "pasteImport": {
+    "message": "从粘贴文本导入"
+  },
+  "configText": {
+    "message": "粘贴配置 JSON"
+  },
+  "siteGroup": {
+    "message": "所属分组"
+  },
+  "newGroup": {
+    "message": "新建分组"
+  },
+  "groupName": {
+    "message": "分组名称"
+  },
+  "groupNameRequired": {
+    "message": "请输入分组名称。"
+  },
+  "groupSaved": {
+    "message": "分组已保存。"
+  },
+  "confirmDeleteGroup": {
+    "message": "删除此分组，并将其中的卡片移到默认分组？"
+  },
+  "groupDeleted": {
+    "message": "分组已删除，其中的卡片已移到默认分组。"
+  },
+  "screenshotPreview": {
+    "message": "截图预览"
+  },
+  "screenshotPending": {
+    "message": "截图已就绪，点击「保存」后应用。"
+  },
+  "enableImagesForScreenshot": {
+    "message": "请在「设置 → 背景」开启「允许 HTTPS 背景、缩略图和网页截图」。"
   }
 }
