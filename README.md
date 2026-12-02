@@ -15,6 +15,10 @@ SimpleDial is a customizable new-tab page with website cards, thumbnails, and JS
 
 Run `python3 build.py` to build the Firefox and Chrome packages. 在项目根目录运行 `python3 build.py` 即可生成 Firefox 和 Chrome 安装包。
 
+From a Git checkout, the same command also creates `dist/SimpleDial-source.zip` for AMO. It packages the working-tree contents of Git-tracked files outside `dist/`, including files staged for addition. To rebuild the install packages from the extracted source ZIP, run `python3 build.py --no-source` with Python 3.8 or later. The rebuild uses the Python standard library.
+
+在 Git 工作区运行同一命令也会生成供 AMO 提交的 `dist/SimpleDial-source.zip`。源码包读取 Git 已跟踪文件的当前内容，包括已暂存的新文件，并排除 `dist/`。从源码包重建安装包时，解压后使用 Python 3.8 或更高版本运行 `python3 build.py --no-source`，只需 Python 标准库。
+
 ## Release materials
 
 | File | Purpose |

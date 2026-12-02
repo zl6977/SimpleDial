@@ -4,6 +4,8 @@
 
 Run `python3 build.py` from the repository root. The Firefox submission package is `dist/SimpleDial.xpi`. It contains the extension’s source files and runtime assets.
 
+When AMO asks for source code, attach `dist/SimpleDial-source.zip` from the same build. It includes the extension source, documentation, and build script. Reviewers can extract it and run `python3 build.py --no-source` to rebuild the XPI. [Mozilla’s source code submission guide](https://extensionworkshop.com/documentation/publish/source-code-submission/)
+
 ### Test in Firefox
 
 1. In Firefox, open `about:debugging`, select **This Firefox → Load Temporary Add-on**, and choose `dist/SimpleDial.xpi`. Firefox removes the temporary installation on restart. [Mozilla’s temporary installation guide](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/)
@@ -26,6 +28,8 @@ For the Chrome listing, prepare a 1280 × 800 screenshot using public sample sit
 ## Firefox 附加组件打包与提交
 
 在项目根目录运行 `python3 build.py`。Firefox 提交包为 `dist/SimpleDial.xpi`，内含扩展源码和运行所需的资源。
+
+AMO 要求上传源码时，提交同一次构建生成的 `dist/SimpleDial-source.zip`。其中包含扩展源码、文档和构建脚本。审核人员可解压后运行 `python3 build.py --no-source` 重建 XPI。 [Mozilla 源码提交指南](https://extensionworkshop.com/documentation/publish/source-code-submission/)
 
 ### 在 Firefox 中试装
 
