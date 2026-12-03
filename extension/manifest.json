@@ -42,6 +42,9 @@
   "chrome_url_overrides": {
     "newtab": "new-tab.html"
   },
+  "chrome_settings_overrides": {
+    "homepage": "new-tab.html"
+  },
   "options_ui": {
     "page": "new-tab.html#settings",
     "open_in_tab": true

@@ -61,6 +61,7 @@ if not args.no_source:
 package('SimpleDial.xpi', manifest, {})
 chrome = dict(manifest)
 del chrome['browser_specific_settings']
+del chrome['chrome_settings_overrides']
 chrome.update(background={'service_worker': 'background.js', 'type': 'module'}, minimum_chrome_version='123',
               options_ui={'page': 'open-settings.html', 'open_in_tab': True})
 package('SimpleDial-chrome.zip', chrome, {
