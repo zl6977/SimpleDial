@@ -13,8 +13,9 @@ source = root / 'extension'
 dist = root / 'dist'
 dist.mkdir(exist_ok=True)
 files = ('new-tab.html', 'new-tab.css', 'config.js', 'urls.js', 'images.js', 'permissions.js', 'i18n.js', 'webdav.js', 'settings.js', 'cards.js', 'new-tab.js', 'backup.js',
-         'background.js', '_locales/en/messages.json', '_locales/zh_CN/messages.json')
+         'background.js', '_locales/en/messages.json', '_locales/zh_CN/messages.json', 'icons/icon.svg')
 manifest = json.loads((source / 'manifest.json').read_text())
+chrome_icons = {'128': 'icons/128.png'}
 
 
 @contextmanager
@@ -33,7 +34,7 @@ def output_archive(name):
 def package(name, metadata, generated):
     with output_archive(name) as archive:
         archive.writestr('manifest.json', json.dumps(metadata, indent=2) + '\n')
-        for path in (*files, *metadata['icons'].values()):
+        for path in dict.fromkeys((*files, *metadata['icons'].values())):
             archive.write(source / path, path)
         for path, content in generated.items():
             archive.writestr(path, content)
@@ -52,7 +53,7 @@ parser.add_argument('--no-source', action='store_true', help='Build only the ins
 args = parser.parse_args()
 source_files = [] if args.no_source else list(tracked_source_files())
 if not args.no_source:
-    required = {Path('extension') / path for path in ('manifest.json', *files, *manifest['icons'].values())}
+    required = {Path('extension') / path for path in ('manifest.json', *files, *manifest['icons'].values(), *chrome_icons.values())}
     missing = required.difference(source_files)
     if missing:
         parser.error('Add these build inputs to Git before packaging source: '
@@ -63,7 +64,8 @@ chrome = dict(manifest)
 del chrome['browser_specific_settings']
 del chrome['chrome_settings_overrides']
 chrome.update(background={'service_worker': 'background.js', 'type': 'module'}, minimum_chrome_version='123',
-              options_ui={'page': 'open-settings.html', 'open_in_tab': True})
+              action={**manifest['action'], 'default_icon': chrome_icons['128']},
+              options_ui={'page': 'open-settings.html', 'open_in_tab': True}, icons=chrome_icons)
 package('SimpleDial-chrome.zip', chrome, {
     'open-settings.html': '<!doctype html><meta charset="utf-8"><title>SimpleDial</title><script src="open-settings.js"></script>',
     'open-settings.js': "location.replace('new-tab.html#settings');\n",
